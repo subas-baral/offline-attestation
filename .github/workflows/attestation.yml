@@ -1,0 +1,27 @@
+
+name: Build and Attest Artifact
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Create sample artifact
+        run: |
+          mkdir -p dist
+          echo "Hello Offline Attestation!" > dist/demo.txt
+
+      - name: Generate artifact attestation
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/demo.txt
